@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795041257310,
+      "tag": "0000_aerofood_operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795041272337,
+      "tag": "0001_protect_operation_writes",
+      "breakpoints": true
+    }
+  ]
+}

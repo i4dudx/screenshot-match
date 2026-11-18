@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AtendimentoRouteImport } from './routes/atendimento'
+import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
+import { Route as FrotaRouteImport } from './routes/frota'
+import { Route as HistoricoRouteImport } from './routes/historico'
+import { Route as MissoesRouteImport } from './routes/missoes'
+import { Route as PedidosRouteImport } from './routes/pedidos'
+import { Route as RecuperarRouteImport } from './routes/recuperar'
+import { Route as RelatoriosRouteImport } from './routes/relatorios'
+import { Route as RestaurantesRouteImport } from './routes/restaurantes'
+import { Route as SimulacaoRouteImport } from './routes/simulacao'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtendimentoRoute = AtendimentoRouteImport.update({
+  id: '/atendimento',
+  path: '/atendimento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrotaRoute = FrotaRouteImport.update({
+  id: '/frota',
+  path: '/frota',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoricoRoute = HistoricoRouteImport.update({
+  id: '/historico',
+  path: '/historico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MissoesRoute = MissoesRouteImport.update({
+  id: '/missoes',
+  path: '/missoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PedidosRoute = PedidosRouteImport.update({
+  id: '/pedidos',
+  path: '/pedidos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarRoute = RecuperarRouteImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RelatoriosRoute = RelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestaurantesRoute = RestaurantesRouteImport.update({
+  id: '/restaurantes',
+  path: '/restaurantes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimulacaoRoute = SimulacaoRouteImport.update({
+  id: '/simulacao',
+  path: '/simulacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/atendimento': typeof AtendimentoRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/frota': typeof FrotaRoute
+  '/historico': typeof HistoricoRoute
+  '/missoes': typeof MissoesRoute
+  '/pedidos': typeof PedidosRoute
+  '/recuperar': typeof RecuperarRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/restaurantes': typeof RestaurantesRoute
+  '/simulacao': typeof SimulacaoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/atendimento': typeof AtendimentoRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/frota': typeof FrotaRoute
+  '/historico': typeof HistoricoRoute
+  '/missoes': typeof MissoesRoute
+  '/pedidos': typeof PedidosRoute
+  '/recuperar': typeof RecuperarRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/restaurantes': typeof RestaurantesRoute
+  '/simulacao': typeof SimulacaoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/atendimento': typeof AtendimentoRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/frota': typeof FrotaRoute
+  '/historico': typeof HistoricoRoute
+  '/missoes': typeof MissoesRoute
+  '/pedidos': typeof PedidosRoute
+  '/recuperar': typeof RecuperarRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/restaurantes': typeof RestaurantesRoute
+  '/simulacao': typeof SimulacaoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/atendimento'
+    | '/configuracoes'
+    | '/frota'
+    | '/historico'
+    | '/missoes'
+    | '/pedidos'
+    | '/recuperar'
+    | '/relatorios'
+    | '/restaurantes'
+    | '/simulacao'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/atendimento'
+    | '/configuracoes'
+    | '/frota'
+    | '/historico'
+    | '/missoes'
+    | '/pedidos'
+    | '/recuperar'
+    | '/relatorios'
+    | '/restaurantes'
+    | '/simulacao'
+  id:
+    | '__root__'
+    | '/'
+    | '/atendimento'
+    | '/configuracoes'
+    | '/frota'
+    | '/historico'
+    | '/missoes'
+    | '/pedidos'
+    | '/recuperar'
+    | '/relatorios'
+    | '/restaurantes'
+    | '/simulacao'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AtendimentoRoute: typeof AtendimentoRoute
+  ConfiguracoesRoute: typeof ConfiguracoesRoute
+  FrotaRoute: typeof FrotaRoute
+  HistoricoRoute: typeof HistoricoRoute
+  MissoesRoute: typeof MissoesRoute
+  PedidosRoute: typeof PedidosRoute
+  RecuperarRoute: typeof RecuperarRoute
+  RelatoriosRoute: typeof RelatoriosRoute
+  RestaurantesRoute: typeof RestaurantesRoute
+  SimulacaoRoute: typeof SimulacaoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/atendimento': {
+      id: '/atendimento'
+      path: '/atendimento'
+      fullPath: '/atendimento'
+      preLoaderRoute: typeof AtendimentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/configuracoes': {
+      id: '/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/configuracoes'
+      preLoaderRoute: typeof ConfiguracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/frota': {
+      id: '/frota'
+      path: '/frota'
+      fullPath: '/frota'
+      preLoaderRoute: typeof FrotaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/historico': {
+      id: '/historico'
+      path: '/historico'
+      fullPath: '/historico'
+      preLoaderRoute: typeof HistoricoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/missoes': {
+      id: '/missoes'
+      path: '/missoes'
+      fullPath: '/missoes'
+      preLoaderRoute: typeof MissoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pedidos': {
+      id: '/pedidos'
+      path: '/pedidos'
+      fullPath: '/pedidos'
+      preLoaderRoute: typeof PedidosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/relatorios': {
+      id: '/relatorios'
+      path: '/relatorios'
+      fullPath: '/relatorios'
+      preLoaderRoute: typeof RelatoriosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurantes': {
+      id: '/restaurantes'
+      path: '/restaurantes'
+      fullPath: '/restaurantes'
+      preLoaderRoute: typeof RestaurantesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulacao': {
+      id: '/simulacao'
+      path: '/simulacao'
+      fullPath: '/simulacao'
+      preLoaderRoute: typeof SimulacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AtendimentoRoute: AtendimentoRoute,
+  ConfiguracoesRoute: ConfiguracoesRoute,
+  FrotaRoute: FrotaRoute,
+  HistoricoRoute: HistoricoRoute,
+  MissoesRoute: MissoesRoute,
+  PedidosRoute: PedidosRoute,
+  RecuperarRoute: RecuperarRoute,
+  RelatoriosRoute: RelatoriosRoute,
+  RestaurantesRoute: RestaurantesRoute,
+  SimulacaoRoute: SimulacaoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
