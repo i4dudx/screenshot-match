@@ -57,7 +57,7 @@ export function transition(original: Operation, action: Action): Operation {
       if(action.kind==='advance') {
         if(o.paused) throw new Error('Resolva a ocorrência antes de avançar.');
         const leg=o.stage===0?0:o.stage===2?1:o.stage===3?2:null;
-        if(leg!==null) { const next=d.battery-o.legs[leg]*s.consumption; if(next<20) throw new Error('Evento bloqueado: bateria viola reserva mínima.'); d.battery=next; }
+        if(leg!==null) { const distance=o.legs[leg]; if(distance===undefined) throw new Error('Trecho da missão não encontrado.'); const next=d.battery-distance*s.consumption; if(next<20) throw new Error('Evento bloqueado: bateria viola reserva mínima.'); d.battery=next; }
         o.stage++;
         if(o.stage===1) {d.status='Aguardando coleta'; log(s,`${d.id} chegou ao restaurante`,`${o.id}: chegada confirmada por evento de teste. Aguardando coleta.`);}
         if(o.stage===2) {d.status='Em entrega'; log(s,`${o.id} coletado`,`${d.id} autorizado a seguir para ${o.destination}. Coleta confirmada no teste.`);}
