@@ -1,0 +1,16 @@
+CREATE TABLE public.user_roles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, role text NOT NULL CHECK(role = 'operation_admin'), UNIQUE(user_id,role));
+GRANT SELECT ON public.user_roles TO authenticated; GRANT ALL ON public.user_roles TO service_role;
+ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY own_roles ON public.user_roles FOR SELECT TO authenticated USING(user_id=auth.uid());
+INSERT INTO public.user_roles(user_id,role) SELECT user_id,'operation_admin' FROM public.operations ON CONFLICT DO NOTHING;
+CREATE TABLE public.ai_threads(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),user_id uuid NOT NULL,title text NOT NULL DEFAULT 'Nova conversa',messages jsonb NOT NULL DEFAULT '[]',created_at timestamptz NOT NULL DEFAULT now(),updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.ai_threads TO authenticated; GRANT ALL ON public.ai_threads TO service_role;
+ALTER TABLE public.ai_threads ENABLE ROW LEVEL SECURITY;
+CREATE POLICY own_threads ON public.ai_threads FOR ALL TO authenticated USING(user_id=auth.uid()) WITH CHECK(user_id=auth.uid());
+CREATE TABLE public.ai_requests(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),user_id uuid NOT NULL,thread_id uuid NOT NULL REFERENCES public.ai_threads(id) ON DELETE CASCADE,action jsonb NOT NULL,operation_version integer NOT NULL,impact text NOT NULL,status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','executing','executed','cancelled','failed')),result text,created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.ai_requests TO authenticated; GRANT ALL ON public.ai_requests TO service_role;
+ALTER TABLE public.ai_requests ENABLE ROW LEVEL SECURITY;
+CREATE POLICY own_requests ON public.ai_requests FOR SELECT TO authenticated USING(user_id=auth.uid());
+CREATE TABLE public.ai_access_blocks(user_id uuid PRIMARY KEY,reason text NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.ai_access_blocks TO service_role;
+ALTER TABLE public.ai_access_blocks ENABLE ROW LEVEL SECURITY;

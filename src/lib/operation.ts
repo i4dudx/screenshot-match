@@ -4,7 +4,7 @@ export interface Drone { id: string; capacity: number; battery: number; status: 
 export interface Order { id: string; restaurant: string; weight: number; legs: number[]; destination: string; status: OrderStatus; drone: string | null; stage: number; paused: boolean }
 export interface Decision { id: string; time: string; title: string; detail: string; type: 'success' | 'info' | 'warning' }
 export interface Operation { drones: Drone[]; orders: Order[]; decisions: Decision[]; active: boolean; consumption: number; test: true }
-export type Action = { kind: 'create'; restaurant: string; weight: number; legs: number[]; destination: string } | { kind: 'ready' | 'advance' | 'incident' | 'resolve'; id: string } | { kind: 'toggle' } | { kind: 'charge'; minutes: number };
+export type Action = { kind: 'create'; restaurant: string; weight: number; legs: number[]; destination: string } | { kind: 'ready' | 'advance' | 'incident' | 'resolve'; id: string } | { kind: 'toggle' | 'reevaluate' } | { kind: 'charge'; minutes: number };
 export function initialOperation(): Operation {
   return { drones: [2.5,2.5,2.5,4.5,4.5].map((capacity,i) => ({ id: `D0${i+1}`, capacity, battery:100, status:'Disponível', mission:null })), orders:[], decisions:[], active:true, consumption:4, test:true };
 }
@@ -39,6 +39,8 @@ export function transition(original: Operation, action: Action): Operation {
     const id=`AF${String(s.orders.length+1001)}`;
     s.orders.unshift({id, restaurant:action.restaurant, weight:action.weight, legs:action.legs, destination:action.destination, status:'Em preparação',drone:null,stage:0,paused:false});
     log(s,`Pedido ${id} recebido`,`${action.weight} kg · ${action.restaurant} → ${action.destination}. Aguardando confirmação de preparo. Evento de teste.`);
+  } else if(action.kind==='reevaluate') {
+    log(s,'Reavaliação administrativa solicitada','Fila reavaliada pelo motor determinístico; regras de segurança preservadas. Evento de teste.');
   } else if(action.kind==='toggle') {
     s.active=!s.active; log(s,s.active?'Agente retomado':'Agente pausado','Pausa impede novos despachos; missões existentes continuam recebendo eventos.');
   } else if(action.kind==='charge') {
