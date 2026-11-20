@@ -4,7 +4,7 @@ export interface Drone { id: string; capacity: number; battery: number; status: 
 export interface Order { id: string; restaurant: string; weight: number; legs: number[]; destination: string; status: OrderStatus; drone: string | null; stage: number; paused: boolean }
 export interface Decision { id: string; time: string; title: string; detail: string; type: 'success' | 'info' | 'warning' }
 export interface Operation { drones: Drone[]; orders: Order[]; decisions: Decision[]; active: boolean; consumption: number; test: true }
-export type Action = { kind: 'create'; restaurant: string; weight: number; legs: number[]; destination: string } | { kind: 'ready' | 'advance' | 'incident' | 'resolve'; id: string } | { kind: 'toggle' | 'reevaluate' } | { kind: 'charge'; minutes: number };
+export type Action = { kind: 'create'; restaurant: string; weight: number; legs: number[]; destination: string } | { kind: 'ready' | 'advance' | 'incident' | 'resolve'; id: string } | { kind: 'toggle' } | { kind: 'reevaluate' } | { kind: 'charge'; minutes: number };
 export function initialOperation(): Operation {
   return { drones: [2.5,2.5,2.5,4.5,4.5].map((capacity,i) => ({ id: `D0${i+1}`, capacity, battery:100, status:'Disponível', mission:null })), orders:[], decisions:[], active:true, consumption:4, test:true };
 }
