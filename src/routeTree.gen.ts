@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AeroAiRouteImport } from './routes/aero-ai'
 import { Route as AtendimentoRouteImport } from './routes/atendimento'
 import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
 import { Route as FrotaRouteImport } from './routes/frota'
@@ -20,11 +21,18 @@ import { Route as RecuperarRouteImport } from './routes/recuperar'
 import { Route as RelatoriosRouteImport } from './routes/relatorios'
 import { Route as RestaurantesRouteImport } from './routes/restaurantes'
 import { Route as SimulacaoRouteImport } from './routes/simulacao'
+import { Route as AeroAiIndexRouteImport } from './routes/aero-ai.index'
+import { Route as AeroAiThreadIdRouteImport } from './routes/aero-ai.$threadId'
 import { Route as ApiChatRouteImport } from './routes/api.chat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AeroAiRoute = AeroAiRouteImport.update({
+  id: '/aero-ai',
+  path: '/aero-ai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AtendimentoRoute = AtendimentoRouteImport.update({
@@ -77,6 +85,16 @@ const SimulacaoRoute = SimulacaoRouteImport.update({
   path: '/simulacao',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AeroAiIndexRoute = AeroAiIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AeroAiRoute,
+} as any)
+const AeroAiThreadIdRoute = AeroAiThreadIdRouteImport.update({
+  id: '/$threadId',
+  path: '/$threadId',
+  getParentRoute: () => AeroAiRoute,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -85,6 +103,7 @@ const ApiChatRoute = ApiChatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aero-ai': typeof AeroAiRouteWithChildren
   '/atendimento': typeof AtendimentoRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/frota': typeof FrotaRoute
@@ -95,7 +114,9 @@ export interface FileRoutesByFullPath {
   '/relatorios': typeof RelatoriosRoute
   '/restaurantes': typeof RestaurantesRoute
   '/simulacao': typeof SimulacaoRoute
+  '/aero-ai/$threadId': typeof AeroAiThreadIdRoute
   '/api/chat': typeof ApiChatRoute
+  '/aero-ai/': typeof AeroAiIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -109,11 +130,14 @@ export interface FileRoutesByTo {
   '/relatorios': typeof RelatoriosRoute
   '/restaurantes': typeof RestaurantesRoute
   '/simulacao': typeof SimulacaoRoute
+  '/aero-ai/$threadId': typeof AeroAiThreadIdRoute
   '/api/chat': typeof ApiChatRoute
+  '/aero-ai': typeof AeroAiIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aero-ai': typeof AeroAiRouteWithChildren
   '/atendimento': typeof AtendimentoRoute
   '/configuracoes': typeof ConfiguracoesRoute
   '/frota': typeof FrotaRoute
@@ -124,12 +148,15 @@ export interface FileRoutesById {
   '/relatorios': typeof RelatoriosRoute
   '/restaurantes': typeof RestaurantesRoute
   '/simulacao': typeof SimulacaoRoute
+  '/aero-ai/$threadId': typeof AeroAiThreadIdRoute
   '/api/chat': typeof ApiChatRoute
+  '/aero-ai/': typeof AeroAiIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/aero-ai'
     | '/atendimento'
     | '/configuracoes'
     | '/frota'
@@ -140,7 +167,9 @@ export interface FileRouteTypes {
     | '/relatorios'
     | '/restaurantes'
     | '/simulacao'
+    | '/aero-ai/$threadId'
     | '/api/chat'
+    | '/aero-ai/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -154,10 +183,13 @@ export interface FileRouteTypes {
     | '/relatorios'
     | '/restaurantes'
     | '/simulacao'
+    | '/aero-ai/$threadId'
     | '/api/chat'
+    | '/aero-ai'
   id:
     | '__root__'
     | '/'
+    | '/aero-ai'
     | '/atendimento'
     | '/configuracoes'
     | '/frota'
@@ -168,11 +200,14 @@ export interface FileRouteTypes {
     | '/relatorios'
     | '/restaurantes'
     | '/simulacao'
+    | '/aero-ai/$threadId'
     | '/api/chat'
+    | '/aero-ai/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AeroAiRoute: typeof AeroAiRouteWithChildren
   AtendimentoRoute: typeof AtendimentoRoute
   ConfiguracoesRoute: typeof ConfiguracoesRoute
   FrotaRoute: typeof FrotaRoute
@@ -193,6 +228,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aero-ai': {
+      id: '/aero-ai'
+      path: '/aero-ai'
+      fullPath: '/aero-ai'
+      preLoaderRoute: typeof AeroAiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/atendimento': {
@@ -265,6 +307,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SimulacaoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aero-ai/': {
+      id: '/aero-ai/'
+      path: '/'
+      fullPath: '/aero-ai/'
+      preLoaderRoute: typeof AeroAiIndexRouteImport
+      parentRoute: typeof AeroAiRoute
+    }
+    '/aero-ai/$threadId': {
+      id: '/aero-ai/$threadId'
+      path: '/$threadId'
+      fullPath: '/aero-ai/$threadId'
+      preLoaderRoute: typeof AeroAiThreadIdRouteImport
+      parentRoute: typeof AeroAiRoute
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -275,8 +331,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AeroAiRouteChildren {
+  AeroAiThreadIdRoute: typeof AeroAiThreadIdRoute
+  AeroAiIndexRoute: typeof AeroAiIndexRoute
+}
+
+const AeroAiRouteChildren: AeroAiRouteChildren = {
+  AeroAiThreadIdRoute: AeroAiThreadIdRoute,
+  AeroAiIndexRoute: AeroAiIndexRoute,
+}
+
+const AeroAiRouteWithChildren =
+  AeroAiRoute._addFileChildren(AeroAiRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AeroAiRoute: AeroAiRouteWithChildren,
   AtendimentoRoute: AtendimentoRoute,
   ConfiguracoesRoute: ConfiguracoesRoute,
   FrotaRoute: FrotaRoute,
