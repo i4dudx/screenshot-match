@@ -1,4 +1,6 @@
 # AeroFood
+- [x] Aumentar o tamanho visual dos dois drones de maior capacidade na Central e na Frota.
+- [ ] Aumentar também a capacidade de carga desses dois drones — aguardando o novo limite em kg informado pela usuária; manter 4,5 kg até a definição.
 - [x] Aero AI: painel lateral e página própria com conversas privadas, consultas atuais e ações confirmadas.
 - [x] Validar consultas, confirmação e restauração de duas conversas.
 - [x] Corrigir falha de envio e validar respostas reais e continuidade da conversa.
