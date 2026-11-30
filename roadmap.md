@@ -1,11 +1,11 @@
 # AeroFood
 - [x] Aumentar o tamanho visual dos dois drones de maior capacidade na Central e na Frota.
-- [ ] Aumentar também a capacidade de carga desses dois drones — aguardando o novo limite em kg informado pela usuária; manter 4,5 kg até a definição.
+- [x] Capacidade de carga dos dois drones confirmada em 4,5 kg — sem alteração no motor de despachos.
 - [x] Aero AI: painel lateral e página própria com conversas privadas, consultas atuais e ações confirmadas.
 - [x] Validar consultas, confirmação e restauração de duas conversas.
 - [x] Corrigir falha de envio e validar respostas reais e continuidade da conversa.
 - [x] Aplicar e validar fundo preto puro em toda a plataforma, incluindo Aero AI.
-- [ ] Auditar acessos, menus, janelas e estados alternativos para eliminar fundos fora do preto puro.
+- [x] Auditar acessos, menus, janelas e estados alternativos para eliminar fundos fora do preto puro.
 - [x] Persistent protected test-operation core and deterministic fleet selection.
 - [x] Central, orders, fleet, missions, decisions and disconnected external integration views.
 - [x] Verify complete test delivery, charging, queue, battery and incident rules.
