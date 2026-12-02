@@ -32,5 +32,5 @@ use the editor.
 ## Application architecture
 - Keep deterministic operation transitions in a pure domain engine called only by authenticated server functions for writes; this separates safety logic from presentation and permits concrete tests.
 - Store each account's isolated test operation with version-checked atomic writes and an event/decision history; this avoids conflicting fleet assignments and private-data leakage.
-- Treat integration as disconnected until a documented external adapter exists; test events are explicit manual inputs, never generated telemetry.
+- The 3D simulation (aerofood.vercel.app) is embedded read-only on /simulacao; data stays disconnected until a documented external adapter exists, and test events remain manual inputs, never generated telemetry.
 - Compose Aero AI with AI Elements and authenticated per-account threads; dedicated thread URLs restore history, while the Central drawer derives its thread from route search to preserve the dashboard.
