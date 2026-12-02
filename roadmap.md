@@ -9,5 +9,6 @@
 - [x] Persistent protected test-operation core and deterministic fleet selection.
 - [x] Central, orders, fleet, missions, decisions and disconnected external integration views.
 - [x] Verify complete test delivery, charging, queue, battery and incident rules.
-- [ ] External simulation integration — blocked until its real API is supplied.
+- [x] Simulação externa incorporada como demonstração, sem API nem sincronização.
 - Secondary client, restaurant, payments and support experiences are outside this core-first implementation phase; their dedicated workflows are not implemented yet.
+- [ ] Ampliar a simulação da Central em largura, remover o painel de decisões e validar com o status da frota preservado.
