@@ -181,3 +181,4 @@
 @media(max-width:760px){.aero-ai{height:calc(100dvh - 240px);min-height:440px}.ai-layout{flex-direction:column}.ai-threads{width:auto;display:flex;align-items:center;gap:8px;max-height:80px;flex-shrink:0;border-right:0;border-bottom:1px solid var(--border)}.ai-threads>div{margin:0;flex-shrink:0}.ai-thread{width:150px;flex-shrink:0;margin:0}.ai-suggestions{grid-template-columns:1fr}.aero-ai-drawer{top:8px;right:8px;bottom:8px;width:calc(100vw - 16px);height:auto;min-height:0}.ai-launch{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .sim-frame{display:block;width:100%;height:min(640px,70vh);border:0;border-bottom:1px solid var(--border);background:oklch(0 0 0)}
+.sim-frame-compact{height:420px;border-bottom:0}
