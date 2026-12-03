@@ -11,4 +11,5 @@
 - [x] Verify complete test delivery, charging, queue, battery and incident rules.
 - [x] Simulação externa incorporada como demonstração, sem API nem sincronização.
 - Secondary client, restaurant, payments and support experiences are outside this core-first implementation phase; their dedicated workflows are not implemented yet.
-- [ ] Ampliar a simulação da Central em largura, remover o painel de decisões e validar com o status da frota preservado.
+- [x] Ampliar a simulação da Central em largura, remover o painel de decisões e validar com o status da frota preservado.
+- [x] Incluir no painel um link direto para abrir a simulação externa.
