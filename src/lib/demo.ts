@@ -62,13 +62,13 @@ export function nextDemoAction(state: Operation, rand: Rand = Math.random, seq =
   const options: { weight: number; action: Action }[] = [];
 
   const suspended = state.orders.find((o) => o.paused);
-  if (suspended) options.push({ weight: 2, action: { kind: "resolve", id: suspended.id } });
+  if (suspended) options.push({ weight: 0.7, action: { kind: "resolve", id: suspended.id } });
 
   for (const o of state.orders) {
     if (o.drone && o.stage < 4 && !o.paused) {
       options.push({ weight: 3, action: { kind: "advance", id: o.id } });
       if (o.stage < 3 && !suspended)
-        options.push({ weight: 0.08, action: { kind: "incident", id: o.id } });
+        options.push({ weight: 0.2, action: { kind: "incident", id: o.id } });
     }
   }
 
