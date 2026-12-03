@@ -74,7 +74,14 @@ export function Aerofood({page='/',threadId}:{page?:Page;threadId?:string}) {
     setBusy(true);
     try{const result=await change({data:{version,action}});qc.setQueryData(['operation',user.id],result);setNewOpen(false);}catch(e){setError(e instanceof Error?e.message:'Não foi possível executar a ação.');await query.refetch();}finally{setBusy(false);}
   }
-  const [live,setLive]=useState(false);
+  // Visitantes veem a operação rodando assim que abrem a página; quem faz login liga quando quiser.
+  const [liveChoice,setLiveChoice]=useState<boolean|null>(null);
+  const live=liveChoice??!user;
+  const setLive=(update:(v:boolean)=>boolean)=>setLiveChoice(update(live));
+  useEffect(()=>{
+    // Aquece a demonstração no navegador: a operação já aparece em andamento ao abrir.
+    setGuest(g=>{if(g.version>0)return g;let state=g.state;let version=0;for(let i=0;i<45;i++){const action=nextDemoAction(state,Math.random,1000+i);if(!action)continue;try{state=transition(state,action);version++;}catch{/* evento ignorado */}}return {state,version};});
+  },[]);
   useEffect(()=>{
     if(!live) return;
     let seq=0; let running=false;
