@@ -184,3 +184,5 @@
 .sim-frame-compact{height:420px;border-bottom:0}
 @media(min-width:761px) and (max-width:1000px){.operations-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.sim-frame-compact{height:400px}}
+
+.simulation-panel .panel-heading{flex-wrap:wrap}
