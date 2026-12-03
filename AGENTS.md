@@ -34,3 +34,4 @@ use the editor.
 - Store each account's isolated test operation with version-checked atomic writes and an event/decision history; this avoids conflicting fleet assignments and private-data leakage.
 - The 3D simulation (aerofood.vercel.app) is embedded read-only on /simulacaoas a demonstration only — the user confirmed it will never have an API, so do not plan data sync; test events remain manual inputs, never generated telemetry.
 - Compose Aero AI with AI Elements and authenticated per-account threads; dedicated thread URLs restore history, while the Central drawer derives its thread from route search to preserve the dashboard.
+- Resolve brand asset pointers through the shared assetUrl helper using the verified public Lovable asset origin; relative infrastructure paths return 404 on external hosts such as Vercel.
