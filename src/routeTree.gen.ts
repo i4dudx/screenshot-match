@@ -24,6 +24,8 @@ import { Route as SimulacaoRouteImport } from './routes/simulacao'
 import { Route as AeroAiIndexRouteImport } from './routes/aero-ai.index'
 import { Route as AeroAiThreadIdRouteImport } from './routes/aero-ai.$threadId'
 import { Route as ApiChatRouteImport } from './routes/api.chat'
+import { Route as ApiIntegracaoPedidosRouteImport } from './routes/api.integracao.pedidos'
+import { Route as ApiIntegracaoPedidosExternalIdRouteImport } from './routes/api.integracao.pedidos_.$externalId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,6 +102,17 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiIntegracaoPedidosRoute = ApiIntegracaoPedidosRouteImport.update({
+  id: '/api/integracao/pedidos',
+  path: '/api/integracao/pedidos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiIntegracaoPedidosExternalIdRoute =
+  ApiIntegracaoPedidosExternalIdRouteImport.update({
+    id: '/api/integracao/pedidos_/$externalId',
+    path: '/api/integracao/pedidos/$externalId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -117,6 +130,8 @@ export interface FileRoutesByFullPath {
   '/aero-ai/$threadId': typeof AeroAiThreadIdRoute
   '/api/chat': typeof ApiChatRoute
   '/aero-ai/': typeof AeroAiIndexRoute
+  '/api/integracao/pedidos': typeof ApiIntegracaoPedidosRoute
+  '/api/integracao/pedidos/$externalId': typeof ApiIntegracaoPedidosExternalIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -133,6 +148,8 @@ export interface FileRoutesByTo {
   '/aero-ai/$threadId': typeof AeroAiThreadIdRoute
   '/api/chat': typeof ApiChatRoute
   '/aero-ai': typeof AeroAiIndexRoute
+  '/api/integracao/pedidos': typeof ApiIntegracaoPedidosRoute
+  '/api/integracao/pedidos/$externalId': typeof ApiIntegracaoPedidosExternalIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -151,6 +168,8 @@ export interface FileRoutesById {
   '/aero-ai/$threadId': typeof AeroAiThreadIdRoute
   '/api/chat': typeof ApiChatRoute
   '/aero-ai/': typeof AeroAiIndexRoute
+  '/api/integracao/pedidos': typeof ApiIntegracaoPedidosRoute
+  '/api/integracao/pedidos_/$externalId': typeof ApiIntegracaoPedidosExternalIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -170,6 +189,8 @@ export interface FileRouteTypes {
     | '/aero-ai/$threadId'
     | '/api/chat'
     | '/aero-ai/'
+    | '/api/integracao/pedidos'
+    | '/api/integracao/pedidos/$externalId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -186,6 +207,8 @@ export interface FileRouteTypes {
     | '/aero-ai/$threadId'
     | '/api/chat'
     | '/aero-ai'
+    | '/api/integracao/pedidos'
+    | '/api/integracao/pedidos/$externalId'
   id:
     | '__root__'
     | '/'
@@ -203,6 +226,8 @@ export interface FileRouteTypes {
     | '/aero-ai/$threadId'
     | '/api/chat'
     | '/aero-ai/'
+    | '/api/integracao/pedidos'
+    | '/api/integracao/pedidos_/$externalId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -219,6 +244,8 @@ export interface RootRouteChildren {
   RestaurantesRoute: typeof RestaurantesRoute
   SimulacaoRoute: typeof SimulacaoRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiIntegracaoPedidosRoute: typeof ApiIntegracaoPedidosRoute
+  ApiIntegracaoPedidosExternalIdRoute: typeof ApiIntegracaoPedidosExternalIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -328,6 +355,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/integracao/pedidos': {
+      id: '/api/integracao/pedidos'
+      path: '/api/integracao/pedidos'
+      fullPath: '/api/integracao/pedidos'
+      preLoaderRoute: typeof ApiIntegracaoPedidosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/integracao/pedidos_/$externalId': {
+      id: '/api/integracao/pedidos_/$externalId'
+      path: '/api/integracao/pedidos/$externalId'
+      fullPath: '/api/integracao/pedidos/$externalId'
+      preLoaderRoute: typeof ApiIntegracaoPedidosExternalIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -358,6 +399,8 @@ const rootRouteChildren: RootRouteChildren = {
   RestaurantesRoute: RestaurantesRoute,
   SimulacaoRoute: SimulacaoRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiIntegracaoPedidosRoute: ApiIntegracaoPedidosRoute,
+  ApiIntegracaoPedidosExternalIdRoute: ApiIntegracaoPedidosExternalIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
