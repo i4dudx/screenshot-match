@@ -1,10 +1,10 @@
 export type DroneStatus = 'Disponível' | 'Indo ao restaurante' | 'Aguardando coleta' | 'Em entrega' | 'Retornando à base' | 'Carregando' | 'Indisponível';
 export type OrderStatus = 'Em preparação' | 'Aguardando drone' | 'Em missão' | 'Entregue';
 export interface Drone { id: string; capacity: number; battery: number; status: DroneStatus; mission: string | null }
-export interface Order { id: string; restaurant: string; weight: number; legs: number[]; destination: string; status: OrderStatus; drone: string | null; stage: number; paused: boolean }
+export interface Order { id: string; restaurant: string; weight: number; legs: number[]; destination: string; status: OrderStatus; drone: string | null; stage: number; paused: boolean; externalId?: string; source?: string; customer?: string }
 export interface Decision { id: string; time: string; title: string; detail: string; type: 'success' | 'info' | 'warning' }
 export interface Operation { drones: Drone[]; orders: Order[]; decisions: Decision[]; active: boolean; consumption: number; test: true }
-export type Action = { kind: 'create'; restaurant: string; weight: number; legs: number[]; destination: string } | { kind: 'ready' | 'advance' | 'incident' | 'resolve'; id: string } | { kind: 'toggle' } | { kind: 'reevaluate' } | { kind: 'charge'; minutes: number };
+export type Action = { kind: 'create'; restaurant: string; weight: number; legs: number[]; destination: string; externalId?: string; source?: string; customer?: string } | { kind: 'ready' | 'advance' | 'incident' | 'resolve'; id: string } | { kind: 'toggle' } | { kind: 'reevaluate' } | { kind: 'charge'; minutes: number };
 export function initialOperation(): Operation {
   return { drones: [2.5,2.5,2.5,4.5,4.5].map((capacity,i) => ({ id: `D0${i+1}`, capacity, battery:100, status:'Disponível', mission:null })), orders:[], decisions:[], active:true, consumption:4, test:true };
 }
@@ -36,9 +36,12 @@ export function transition(original: Operation, action: Action): Operation {
   if(action.kind==='create') {
     if (!action.restaurant.trim() || !action.destination.trim() || !Number.isFinite(action.weight) || action.weight<=0 || action.weight>4.5 || action.legs.length!==3 || action.legs.some(n=>!Number.isFinite(n)||n<=0)) throw new Error('Informe restaurante, destino, peso entre 0 e 4,5 kg e três distâncias positivas.');
     if(action.legs.reduce((a,b)=>a+b,0)*s.consumption>80) throw new Error('Percurso excede a autonomia com reserva mínima de 20%.');
+    if(action.externalId && s.orders.some(o=>o.externalId===action.externalId)) throw new Error('Pedido externo já registrado.');
     const id=`AF${String(s.orders.length+1001)}`;
-    s.orders.unshift({id, restaurant:action.restaurant, weight:action.weight, legs:action.legs, destination:action.destination, status:'Em preparação',drone:null,stage:0,paused:false});
-    log(s,`Pedido ${id} recebido`,`${action.weight} kg · ${action.restaurant} → ${action.destination}. Aguardando confirmação de preparo. Evento de teste.`);
+    const order:Order={id, restaurant:action.restaurant, weight:action.weight, legs:action.legs, destination:action.destination, status:'Em preparação',drone:null,stage:0,paused:false};
+    if(action.externalId) { order.externalId=action.externalId; order.source=action.source ?? 'Plataforma externa'; if(action.customer) order.customer=action.customer; }
+    s.orders.unshift(order);
+    log(s,`Pedido ${id} recebido`, order.externalId ? `${action.weight} kg · ${action.restaurant} → ${action.destination}. Recebido via ${order.source} (pedido ${order.externalId}). Aguardando confirmação de preparo.` : `${action.weight} kg · ${action.restaurant} → ${action.destination}. Aguardando confirmação de preparo. Evento de teste.`);
   } else if(action.kind==='reevaluate') {
     log(s,'Reavaliação administrativa solicitada','Fila reavaliada pelo motor determinístico; regras de segurança preservadas. Evento de teste.');
   } else if(action.kind==='toggle') {
@@ -69,4 +72,9 @@ export function transition(original: Operation, action: Action): Operation {
     }
   }
   dispatch(s); return s;
+}
+const stageLabels=['Drone a caminho do restaurante','Drone aguardando coleta no restaurante','Pedido em voo para o ponto de entrega','Pedido entregue · drone retornando à base','Pedido entregue'];
+export function orderProgress(o: Order) {
+  const label = o.paused ? 'Missão suspensa por ocorrência técnica' : o.status==='Em preparação' ? 'Aguardando o restaurante confirmar o preparo' : o.status==='Aguardando drone' ? 'Na fila do agente aguardando drone disponível' : stageLabels[o.stage] ?? o.status;
+  return { orderId: o.id, externalId: o.externalId ?? null, status: o.status, stage: o.stage, label, drone: o.drone, paused: o.paused };
 }

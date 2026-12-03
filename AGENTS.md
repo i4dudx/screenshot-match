@@ -32,6 +32,7 @@ use the editor.
 ## Application architecture
 - Keep deterministic operation transitions in a pure domain engine called only by authenticated server functions for writes; this separates safety logic from presentation and permits concrete tests.
 - Store each account's isolated test operation with version-checked atomic writes and an event/decision history; this avoids conflicting fleet assignments and private-data leakage.
-- The 3D simulation (aerofood.vercel.app) is embedded read-only on /simulacaoas a demonstration only — the user confirmed it will never have an API, so do not plan data sync; test events remain manual inputs, never generated telemetry.
+- The 3D simulation (aerofood.vercel.app) is embedded read-only on /simulacaoas a demonstration only — the user confirmed it will never have an API, so do not plan data sync; drone events remain manual inputs, never generated telemetry.
+- Orders from the commercial ordering platform (henriqueechb/screenshot-perfect) enter only through the bearer-protected server routes `/api/integracao/pedidos` (create, idempotent by `externalId`) and `/api/integracao/pedidos/:externalId` (status), and go through the same `transition` engine with conflict retries; see INTEGRACAO.md.
 - Compose Aero AI with AI Elements and authenticated per-account threads; dedicated thread URLs restore history, while the Central drawer derives its thread from route search to preserve the dashboard.
 - Resolve brand asset pointers through the shared assetUrl helper using the verified public Lovable asset origin; relative infrastructure paths return 404 on external hosts such as Vercel.
