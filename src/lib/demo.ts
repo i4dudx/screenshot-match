@@ -5,18 +5,21 @@ import type { Action, Operation } from "./operation";
 
 export const DEMO_SOURCE = "Plataforma AeroFood · demo";
 
+// Restaurantes e marcos reais do Recife Antigo, os mesmos da cena 3D.
+// Distâncias aproximadas a partir da base (Marco Zero), em km.
 const restaurants = [
-  { name: "Burger Lab", km: 1.2 },
-  { name: "Forno do Bairro", km: 1.8 },
-  { name: "Nori Recife", km: 2.4 },
-  { name: "Raízes do Recife", km: 0.9 },
-  { name: "Verde Poke", km: 1.5 },
-  { name: "Doce Guia", km: 2.1 },
+  { name: 'Venda Bom Jesus', km: 0.6 },
+  { name: 'Bar Teatro Mamulengo', km: 0.9 },
+  { name: 'Bodega do Véio', km: 1.1 },
+  { name: 'Armazém Rio Branco', km: 0.5 },
+  { name: 'Restaurante Leite', km: 1.6 },
+  { name: 'São Pedro Restaurante', km: 1.3 },
 ];
 const destinations = [
-  { name: "Marco Zero", km: 0.3 },
-  { name: "Praça do Arsenal", km: 1.4 },
-  { name: "Cais do Apolo", km: 2.4 },
+  { name: 'Marco Zero', km: 0.2 },
+  { name: 'Torre Malakoff', km: 0.6 },
+  { name: 'Paço do Frevo', km: 0.4 },
+  { name: 'Praça do Arsenal', km: 0.5 },
 ];
 const customers = [
   "Ana",
